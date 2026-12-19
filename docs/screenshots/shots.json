@@ -1,0 +1,47 @@
+{
+  "shots": [
+    {
+      "name": "dashboard",
+      "columns": 2,
+      "cards": [
+        {
+          "type": "vertical-stack",
+          "cards": [
+            {
+              "type": "tile",
+              "entity": "sensor.gemeente_amersfoort_next_meeting",
+              "name": "Next meeting",
+              "state_content": ["title", "state"],
+              "vertical": false
+            },
+            {
+              "type": "entities",
+              "title": "Council of Amersfoort",
+              "icon": "mdi:gavel",
+              "entities": [
+                {"entity": "sensor.gemeente_amersfoort_recent_documents", "name": "Documents, last 14 days and ahead"},
+                {"entity": "sensor.gemeente_amersfoort_keyword_matches", "name": "Keyword matches"},
+                {"entity": "sensor.gemeente_amersfoort_source_status", "name": "Source status"},
+                {"entity": "event.gemeente_amersfoort_new_item", "name": "Last new item"}
+              ]
+            }
+          ]
+        },
+        {
+          "type": "markdown",
+          "title": "Latest keyword matches",
+          "content": "{% for m in state_attr('sensor.gemeente_amersfoort_keyword_matches', 'latest')[:6] %}**{{ m.keyword }}** · {{ as_datetime(m.date).strftime('%-d %b') }} · [{{ m.title[:70] }}]({{ m.url }})\n\n{% endfor %}"
+        }
+      ],
+      "wait": 8,
+      "alt": "A Home Assistant dashboard with built-in cards: the next council meeting of an example municipality, the number of recent documents and keyword matches, the source status, and the latest documents that match the keywords"
+    },
+    {
+      "name": "setup",
+      "kind": "flow",
+      "height": 1100,
+      "flow": {"domain": "raadsradar", "actions": [{"data": {"keywords": "housing, heat network, cycle path"}}]},
+      "alt": "The Raadsradar setup dialog: choose a municipality, province or water board and optional keywords"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kies een bestuursorgaan",
+        "description": "Kies een van de {count} gemeenten, provincies en waterschappen die OpenBesluitvorming doorzoekt. Je krijgt hun vergaderingen als agenda, de nieuwste stukken en meldingen bij je eigen trefwoorden. Voeg een tweede item toe voor een ander bestuursorgaan.",
+        "data": {
+          "organization": "Gemeente, provincie of waterschap",
+          "keywords": "Trefwoorden (optioneel)"
+        },
+        "data_description": {
+          "organization": "De gegevens komen uit het eigen raadsinformatiesysteem van het bestuursorgaan, via OpenBesluitvorming.",
+          "keywords": "Scheid met komma's of nieuwe regels, bijvoorbeeld: zonnepark, Hoofdstraat, \"sociale huurwoningen\". Tussen aanhalingstekens zoekt een frase. Maximaal 10."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "OpenBesluitvorming is niet bereikbaar."
+    },
+    "abort": {
+      "already_configured": "Dit bestuursorgaan is al ingesteld.",
+      "cannot_connect": "OpenBesluitvorming is niet bereikbaar. Probeer het later opnieuw."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Trefwoorden en timing",
+        "data": {
+          "keywords": "Trefwoorden",
+          "scan_interval": "Bijwerken elke",
+          "lookahead_days": "Vergaderingen vooruit",
+          "document_days": "Stukken en treffers van de afgelopen"
+        },
+        "data_description": {
+          "keywords": "Scheid met komma's of nieuwe regels. Een nieuw trefwoord begint stil: bestaande treffers geven geen gebeurtenis.",
+          "scan_interval": "Elke update kost een paar verzoeken; de API staat er 60 per minuut toe.",
+          "lookahead_days": "Hoe ver vooruit de agenda vergaderingen leest.",
+          "document_days": "Periode voor de recente stukken en trefwoordtreffers (op vergaderdatum)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "calendar": {
+      "meetings": {
+        "name": "Vergaderingen"
+      }
+    },
+    "event": {
+      "new_item": {
+        "name": "Nieuw item",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "keyword_match": "Trefwoordtreffer",
+              "meeting_published": "Vergadering gepubliceerd"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_meeting": {
+        "name": "Volgende vergadering"
+      },
+      "recent_documents": {
+        "name": "Recente stukken",
+        "unit_of_measurement": "stukken"
+      },
+      "keyword_matches": {
+        "name": "Trefwoordtreffers",
+        "unit_of_measurement": "treffers"
+      },
+      "source_status": {
+        "name": "Bronstatus",
+        "state": {
+          "ok": "Actueel",
+          "stale": "Vertraagd",
+          "failing": "Mislukt",
+          "never_imported": "Nooit opgehaald",
+          "not_implemented": "Niet meer opgehaald",
+          "discontinued": "Opgegaan in ander orgaan"
+        }
+      }
+    }
+  }
+}

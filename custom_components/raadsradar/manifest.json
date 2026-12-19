@@ -1,0 +1,13 @@
+{
+  "domain": "raadsradar",
+  "name": "Raadsradar",
+  "codeowners": ["@the-cyberspace"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/the-cyberspace/raadsradar",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/the-cyberspace/raadsradar/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

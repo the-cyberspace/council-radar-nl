@@ -1,0 +1,16 @@
+{
+  "entity": {
+    "calendar": {
+      "meetings": { "default": "mdi:gavel" }
+    },
+    "event": {
+      "new_item": { "default": "mdi:bell-badge-outline" }
+    },
+    "sensor": {
+      "next_meeting": { "default": "mdi:calendar-clock" },
+      "recent_documents": { "default": "mdi:file-document-multiple-outline" },
+      "keyword_matches": { "default": "mdi:text-search" },
+      "source_status": { "default": "mdi:database-check-outline" }
+    }
+  }
+}

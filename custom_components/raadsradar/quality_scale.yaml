@@ -1,0 +1,82 @@
+# Self-assessment against the Home Assistant Integration Quality Scale
+# (https://developers.home-assistant.io/docs/core/integration-quality-scale/).
+# Custom integrations cannot claim a tier in the manifest; this file documents it.
+rules:
+  # Bronze
+  action-setup:
+    status: exempt
+    comment: The integration has no actions.
+  appropriate-polling: done  # default 60 min (30-360); a few requests per poll, API allows 60/min
+  brands: done  # brand/icon.png, icon@2x.png + dark_ variants
+  common-modules: done  # api.py, model.py, coordinator.py, entity.py
+  config-flow: done
+  config-flow-test-coverage: done
+  dependency-transparency: done  # no requirements beyond Home Assistant
+  docs-actions:
+    status: exempt
+    comment: The integration has no actions.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  entity-event-setup: done  # event entity fires from coordinator updates
+  entity-unique-id: done  # <source key>_<key>
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done  # test search in the config flow
+  test-before-setup: done  # first refresh raises UpdateFailed -> retry
+  unique-config-entry: done  # unique id = source key
+
+  # Silver
+  action-exceptions:
+    status: exempt
+    comment: The integration has no actions.
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable: done  # coordinator entities
+  integration-owner: done
+  log-when-unavailable: done  # coordinator logs once
+  parallel-updates: done
+  reauthentication-flow:
+    status: exempt
+    comment: The API needs no authentication.
+  test-coverage: done  # 100 %
+
+  # Gold
+  devices: done  # one service device per public body
+  diagnostics: done  # keywords are counted, not shown
+  discovery:
+    status: exempt
+    comment: A web service; nothing to discover.
+  discovery-update-info:
+    status: exempt
+    comment: A web service; nothing to discover.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices:
+    status: exempt
+    comment: No devices.
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices:
+    status: exempt
+    comment: One device per entry.
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default:
+    status: exempt
+    comment: All entities are useful by default.
+  entity-translations: done
+  exception-translations: todo
+  icon-translations: done
+  reconfiguration-flow:
+    status: exempt
+    comment: The body is the unique id; add another entry instead.
+  repair-issues:
+    status: exempt
+    comment: Nothing the user can repair.
+  stale-devices:
+    status: exempt
+    comment: One device per entry.

@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Choose a public body",
+        "description": "Pick one of the {count} municipalities, provinces and water boards that OpenBesluitvorming indexes. You get their meetings as a calendar, the latest documents, and alerts for your own keywords. Add another entry for another body.",
+        "data": {
+          "organization": "Municipality, province or water board",
+          "keywords": "Keywords (optional)"
+        },
+        "data_description": {
+          "organization": "Data comes from the body's own council information system, via OpenBesluitvorming.",
+          "keywords": "Separate with commas or new lines, for example: solar park, Main Street, \"social housing\". Quotes search a phrase. At most 10."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach OpenBesluitvorming."
+    },
+    "abort": {
+      "already_configured": "This body is already set up.",
+      "cannot_connect": "Could not reach OpenBesluitvorming. Try again later."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Keywords and timing",
+        "data": {
+          "keywords": "Keywords",
+          "scan_interval": "Update interval",
+          "lookahead_days": "Meetings ahead",
+          "document_days": "Documents and matches from the last"
+        },
+        "data_description": {
+          "keywords": "Separate with commas or new lines. A new keyword starts quietly: its existing matches do not fire an event.",
+          "scan_interval": "Each update costs a few requests; the API allows 60 per minute.",
+          "lookahead_days": "How far ahead the calendar reads meetings.",
+          "document_days": "Period for the recent documents and keyword matches (by meeting date)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "calendar": {
+      "meetings": {
+        "name": "Meetings"
+      }
+    },
+    "event": {
+      "new_item": {
+        "name": "New item",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "keyword_match": "Keyword match",
+              "meeting_published": "Meeting published"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_meeting": {
+        "name": "Next meeting"
+      },
+      "recent_documents": {
+        "name": "Recent documents",
+        "unit_of_measurement": "documents"
+      },
+      "keyword_matches": {
+        "name": "Keyword matches",
+        "unit_of_measurement": "matches"
+      },
+      "source_status": {
+        "name": "Source status",
+        "state": {
+          "ok": "Up to date",
+          "stale": "Delayed",
+          "failing": "Failing",
+          "never_imported": "Never imported",
+          "not_implemented": "No longer imported",
+          "discontinued": "Merged into another body"
+        }
+      }
+    }
+  }
+}
