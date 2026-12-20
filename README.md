@@ -193,6 +193,11 @@ The tests use a made-up municipality (no network). CI runs hassfest, the Marketp
 and it keeps me motivated to keep improving it. Bug reports, ideas and pull requests are just as welcome: open an
 issue or a discussion.
 
+## Contributing
+
+New ideas and extensions are always welcome. Open a
+[feature request](https://github.com/the-cyberspace/raadsradar/issues/new?template=feature_request.yml) and describe what you would like to see.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). The data is not covered by this licence; see *Data sources and attribution*.
