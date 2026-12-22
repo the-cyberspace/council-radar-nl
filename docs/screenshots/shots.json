@@ -9,20 +9,31 @@
           "cards": [
             {
               "type": "tile",
-              "entity": "sensor.gemeente_amersfoort_next_meeting",
+              "entity": "sensor.gemeente_haarlem_next_meeting",
               "name": "Next meeting",
-              "state_content": ["title", "state"],
+              "state_content": [
+                "title",
+                "state"
+              ],
               "vertical": false
             },
             {
               "type": "entities",
-              "title": "Council of Amersfoort",
+              "title": "Council of Haarlem",
               "icon": "mdi:gavel",
               "entities": [
-                {"entity": "sensor.gemeente_amersfoort_recent_documents", "name": "Documents, last 14 days and ahead"},
-                {"entity": "sensor.gemeente_amersfoort_keyword_matches", "name": "Keyword matches"},
-                {"entity": "sensor.gemeente_amersfoort_source_status", "name": "Source status"},
-                {"entity": "event.gemeente_amersfoort_new_item", "name": "Last new item"}
+                {
+                  "entity": "sensor.gemeente_haarlem_recent_documents",
+                  "name": "Documents, last 14 days and ahead"
+                },
+                {
+                  "entity": "sensor.gemeente_haarlem_keyword_matches",
+                  "name": "Keyword matches"
+                },
+                {
+                  "entity": "sensor.gemeente_haarlem_source_status",
+                  "name": "Source status"
+                }
               ]
             }
           ]
@@ -30,7 +41,7 @@
         {
           "type": "markdown",
           "title": "Latest keyword matches",
-          "content": "{% for m in state_attr('sensor.gemeente_amersfoort_keyword_matches', 'latest')[:6] %}**{{ m.keyword }}** · {{ as_datetime(m.date).strftime('%-d %b') }} · [{{ m.title[:70] }}]({{ m.url }})\n\n{% endfor %}"
+          "content": "{% for m in state_attr('sensor.gemeente_haarlem_keyword_matches', 'latest')[:6] %}**{{ m.keyword }}** · {{ as_datetime(m.date).strftime('%-d %b') }} · [{{ m.title[:70] }}]({{ m.url }})\n\n{% endfor %}"
         }
       ],
       "wait": 8,
@@ -40,8 +51,24 @@
       "name": "setup",
       "kind": "flow",
       "height": 1100,
-      "flow": {"domain": "raadsradar", "actions": [{"data": {"keywords": "housing, heat network, cycle path"}}]},
+      "flow": {
+        "domain": "raadsradar",
+        "actions": [
+          {
+            "data": {
+              "keywords": "housing, heat network, cycle path"
+            }
+          }
+        ]
+      },
       "alt": "The Council Radar NL setup dialog: choose a municipality, province or water board and optional keywords"
+    },
+    {
+      "name": "integration-page",
+      "kind": "page",
+      "path": "config/integrations/integration/raadsradar",
+      "max_height": 540,
+      "alt": "The Council Radar NL integration page in Home Assistant with its icon and one entry for an example municipality"
     }
   ]
 }

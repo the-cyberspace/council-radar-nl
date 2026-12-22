@@ -18,17 +18,22 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
-  <img alt="A Home Assistant dashboard with the Council Radar NL entities of a Dutch municipality: the meetings calendar, the next meeting with its agenda, recent documents and keyword matches" src="docs/images/dashboard-light.png">
+  <img alt="A Home Assistant dashboard with built-in cards: the next council meeting of an example municipality, the number of recent documents and keyword matches, the source status, and the latest documents that match the keywords" src="docs/images/dashboard-light.png">
 </picture>
 
 *Example dashboard with the built-in tile, entities and calendar cards, in a clean test installation. The data is
 the live public data of an example municipality.*
 
-**See it in action.** Screenshots from a clean Home Assistant 2026.12 test instance: the setup dialog.
+**See it in action.** Screenshots from a clean Home Assistant 2026.12 test instance: the setup dialog and the
+integration page.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-dark.png">
   <img alt="The Council Radar NL setup dialog: choose a municipality, province or water board and optional keywords" src="docs/images/setup-light.png" width="270">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/integration-page-dark.png">
+  <img alt="The Council Radar NL integration page in Home Assistant with its icon and one entry for an example municipality" src="docs/images/integration-page-light.png" width="560">
 </picture>
 
 **Know what your council decides, before it decides.** Council Radar NL brings the public decision-making of a Dutch
