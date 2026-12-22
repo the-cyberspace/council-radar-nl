@@ -1,4 +1,4 @@
-"""Base entity for Raadsradar."""
+"""Base entity for Council Radar NL."""
 
 from __future__ import annotations
 

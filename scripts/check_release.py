@@ -38,8 +38,8 @@ ALLOWED_EMAILS: set[str] = set()
 IMAGE_SUFFIXES = (".png", ".jpg", ".svg")
 TRADEMARK = "not affiliated with"
 ATTRIBUTION = {
-    ROOT / "README.md": [TRADEMARK, "OpenBesluitvorming", "CC0", "Raadsradar"],
-    COMP / "manifest.json": ["Raadsradar"],
+    ROOT / "README.md": [TRADEMARK, "OpenBesluitvorming", "CC0", "Council Radar NL"],
+    COMP / "manifest.json": ["Council Radar NL"],
 }
 
 

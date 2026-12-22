@@ -1,24 +1,24 @@
-# Raadsradar
+# Council Radar NL
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="custom_components/raadsradar/brand/dark_icon.png">
-  <img src="custom_components/raadsradar/brand/icon.png" alt="Raadsradar icon: a town hall with a notification dot" width="96">
+  <img src="custom_components/raadsradar/brand/icon.png" alt="Council Radar NL icon: a town hall with a notification dot" width="96">
 </picture>
 
-[![Marketplace: custom repository](https://img.shields.io/badge/Marketplace-custom%20repository-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=raadsradar&category=integration)
-[![Latest release](https://img.shields.io/github/v/release/the-cyberspace/raadsradar?label=release)](https://github.com/the-cyberspace/raadsradar/releases/latest)
-[![Minimum Home Assistant version (from hacs.json)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthe-cyberspace%2Fraadsradar%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5%20&color=41BDF5&logo=homeassistant&logoColor=white)](https://github.com/the-cyberspace/raadsradar/blob/main/hacs.json)
-[![Validate workflow status](https://img.shields.io/github/actions/workflow/status/the-cyberspace/raadsradar/validate.yml?branch=main&label=validate)](https://github.com/the-cyberspace/raadsradar/actions/workflows/validate.yml)
-[![Licence](https://img.shields.io/github/license/the-cyberspace/raadsradar?label=licence)](https://github.com/the-cyberspace/raadsradar/blob/main/LICENSE)
+[![Marketplace: custom repository](https://img.shields.io/badge/Marketplace-custom%20repository-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=council-radar-nl&category=integration)
+[![Latest release](https://img.shields.io/github/v/release/the-cyberspace/council-radar-nl?label=release)](https://github.com/the-cyberspace/council-radar-nl/releases/latest)
+[![Minimum Home Assistant version (from hacs.json)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthe-cyberspace%2Fcouncil-radar-nl%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5%20&color=41BDF5&logo=homeassistant&logoColor=white)](https://github.com/the-cyberspace/council-radar-nl/blob/main/hacs.json)
+[![Validate workflow status](https://img.shields.io/github/actions/workflow/status/the-cyberspace/council-radar-nl/validate.yml?branch=main&label=validate)](https://github.com/the-cyberspace/council-radar-nl/actions/workflows/validate.yml)
+[![Licence](https://img.shields.io/github/license/the-cyberspace/council-radar-nl?label=licence)](https://github.com/the-cyberspace/council-radar-nl/blob/main/LICENSE)
 
-[![GitHub stars](https://img.shields.io/github/stars/the-cyberspace/raadsradar?style=flat&label=stars)](https://github.com/the-cyberspace/raadsradar/stargazers)
-[![Downloads of all releases](https://img.shields.io/github/downloads/the-cyberspace/raadsradar/total?label=downloads)](https://github.com/the-cyberspace/raadsradar/releases)
-[![Last commit](https://img.shields.io/github/last-commit/the-cyberspace/raadsradar?label=last%20commit)](https://github.com/the-cyberspace/raadsradar/commits/main)
-[![Open issues](https://img.shields.io/github/issues/the-cyberspace/raadsradar?label=open%20issues)](https://github.com/the-cyberspace/raadsradar/issues)
+[![GitHub stars](https://img.shields.io/github/stars/the-cyberspace/council-radar-nl?style=flat&label=stars)](https://github.com/the-cyberspace/council-radar-nl/stargazers)
+[![Downloads of all releases](https://img.shields.io/github/downloads/the-cyberspace/council-radar-nl/total?label=downloads)](https://github.com/the-cyberspace/council-radar-nl/releases)
+[![Last commit](https://img.shields.io/github/last-commit/the-cyberspace/council-radar-nl?label=last%20commit)](https://github.com/the-cyberspace/council-radar-nl/commits/main)
+[![Open issues](https://img.shields.io/github/issues/the-cyberspace/council-radar-nl?label=open%20issues)](https://github.com/the-cyberspace/council-radar-nl/issues)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
-  <img alt="A Home Assistant dashboard with the Raadsradar entities of a Dutch municipality: the meetings calendar, the next meeting with its agenda, recent documents and keyword matches" src="docs/images/dashboard-light.png">
+  <img alt="A Home Assistant dashboard with the Council Radar NL entities of a Dutch municipality: the meetings calendar, the next meeting with its agenda, recent documents and keyword matches" src="docs/images/dashboard-light.png">
 </picture>
 
 *Example dashboard with the built-in tile, entities and calendar cards, in a clean test installation. The data is
@@ -28,17 +28,17 @@ the live public data of an example municipality.*
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/setup-dark.png">
-  <img alt="The Raadsradar setup dialog: choose a municipality, province or water board and optional keywords" src="docs/images/setup-light.png" width="270">
+  <img alt="The Council Radar NL setup dialog: choose a municipality, province or water board and optional keywords" src="docs/images/setup-light.png" width="270">
 </picture>
 
-**Know what your council decides, before it decides.** Raadsradar brings the public decision-making of a Dutch
+**Know what your council decides, before it decides.** Council Radar NL brings the public decision-making of a Dutch
 municipality, province or water board into Home Assistant: the meetings as a calendar with the agenda, the newest
 council documents, and an event as soon as a document mentions one of *your* keywords (your street, a planned solar
 park, "social housing"). It covers the 300+ public bodies that
 [OpenBesluitvorming](https://openbesluitvorming.nl/) indexes, the successor of Open Raadsinformatie. No account and
 no key are needed.
 
-Raadsradar is an independent project and is not affiliated with OpenBesluitvorming, Open State Foundation, VNG or
+Council Radar NL is an independent project and is not affiliated with OpenBesluitvorming, Open State Foundation, VNG or
 any public body.
 
 ## Installation
@@ -46,9 +46,9 @@ any public body.
 ### Home Assistant Marketplace
 
 1. Open **Settings → Marketplace**, choose **⋮ → Custom repositories** and add
-   `https://github.com/the-cyberspace/raadsradar` as an *Integration*.
-2. Install **Raadsradar** and restart Home Assistant.
-3. Add it: **Settings → Devices & services → Add integration → Raadsradar**.
+   `https://github.com/the-cyberspace/council-radar-nl` as an *Integration*.
+2. Install **Council Radar NL** and restart Home Assistant.
+3. Add it: **Settings → Devices & services → Add integration → Council Radar NL**.
 
 ### Manual
 
@@ -121,7 +121,7 @@ Parlaeus) once a day; a new document can therefore take up to a day to appear.
 ## Privacy and data use
 
 - Requests go only to `openbesluitvorming.nl` and carry the User-Agent
-  `raadsradar-home-assistant/<version> (+https://github.com/the-cyberspace/raadsradar)`, as the API asks. No account, no key, no
+  `raadsradar-home-assistant/<version> (+https://github.com/the-cyberspace/council-radar-nl)`, as the API asks. No account, no key, no
   telemetry.
 - Your keywords are sent to the search API as search terms. Do not use keywords you want to keep private (your
   own name, for example).
@@ -141,7 +141,7 @@ Parlaeus) once a day; a new document can therefore take up to a day to appear.
 ## Known limitations
 
 - Some council systems (Notubiz) only give a generic title such as "Vergadering 2027-01-04 19:00:00". For the next
-  eight meetings Raadsradar takes the name from the portal link when there is one; further ahead they stay
+  eight meetings Council Radar NL takes the name from the portal link when there is one; further ahead they stay
   "Vergadering".
 - The date of a document is the date of the meeting where it was (last) discussed, not the publication date.
 - Search finds whole words; `zon` does not match `zonnepark`.
@@ -154,11 +154,11 @@ Parlaeus) once a day; a new document can therefore take up to a day to appear.
 - **No new documents for days**: check *Source status*; `failing` means the import at OpenBesluitvorming
   has a problem, not your installation. See <https://openbesluitvorming.nl/api/status>.
 - **No events**: the first update is a silent baseline, and a newly added keyword starts quietly too.
-- Diagnostics: **Settings → Devices & services → Raadsradar → ⋮ → Download diagnostics**.
+- Diagnostics: **Settings → Devices & services → Council Radar NL → ⋮ → Download diagnostics**.
 
 ## Removal
 
-Settings → Devices & services → Raadsradar → ⋮ → **Delete**. This also removes the stored list of seen items.
+Settings → Devices & services → Council Radar NL → ⋮ → **Delete**. This also removes the stored list of seen items.
 Then uninstall it in the Marketplace (or delete `custom_components/raadsradar`) and restart Home Assistant.
 
 ## Languages
@@ -169,12 +169,12 @@ copy `custom_components/raadsradar/translations/en.json` to `<language code>.jso
 
 ### Nederlands
 
-Raadsradar haalt de openbare besluitvorming van een Nederlandse gemeente, provincie of waterschap naar Home
+Council Radar NL haalt de openbare besluitvorming van een Nederlandse gemeente, provincie of waterschap naar Home
 Assistant: alle vergaderingen als agenda (met de agendapunten), de nieuwste raadsstukken en een gebeurtenis zodra
 een stuk een van *jouw* trefwoorden noemt, zoals je straat, een gepland zonnepark of "sociale huurwoningen". De
 gegevens komen van [OpenBesluitvorming](https://openbesluitvorming.nl/), de opvolger van Open Raadsinformatie, en
 zijn vrij te gebruiken (CC0). Geen account of sleutel nodig. Installeren via **Instellingen → Marketplace** (of
-handmatig), daarna **Instellingen → Apparaten & diensten → Integratie toevoegen → Raadsradar**. Alle schermen zijn
+handmatig), daarna **Instellingen → Apparaten & diensten → Integratie toevoegen → Council Radar NL**. Alle schermen zijn
 in het Nederlands vertaald.
 
 ## Development
@@ -196,7 +196,7 @@ issue or a discussion.
 ## Contributing
 
 New ideas and extensions are always welcome. Open a
-[feature request](https://github.com/the-cyberspace/raadsradar/issues/new?template=feature_request.yml) and describe what you would like to see.
+[feature request](https://github.com/the-cyberspace/council-radar-nl/issues/new?template=feature_request.yml) and describe what you would like to see.
 
 ## Licence
 

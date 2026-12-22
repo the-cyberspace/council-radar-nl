@@ -1,4 +1,4 @@
-"""Raadsradar: council meetings, documents and keyword alerts for Dutch public bodies."""
+"""Council Radar NL: council meetings, documents and keyword alerts for Dutch public bodies."""
 
 from __future__ import annotations
 

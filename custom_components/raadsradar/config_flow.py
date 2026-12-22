@@ -1,4 +1,4 @@
-"""Config flow for Raadsradar."""
+"""Config flow for Council Radar NL."""
 
 from __future__ import annotations
 

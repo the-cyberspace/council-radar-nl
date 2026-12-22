@@ -1,4 +1,4 @@
-"""Constants for Raadsradar."""
+"""Constants for Council Radar NL."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ DOMAIN: Final = "raadsradar"
 API_BASE: Final = "https://openbesluitvorming.nl"
 SITE_URL: Final = "https://openbesluitvorming.nl/"
 USER_AGENT_NAME: Final = "raadsradar-home-assistant"
-PROJECT_URL: Final = "https://github.com/the-cyberspace/raadsradar"
+PROJECT_URL: Final = "https://github.com/the-cyberspace/council-radar-nl"
 
 CONF_ORGANIZATION: Final = "organization"
 CONF_KEYWORDS: Final = "keywords"

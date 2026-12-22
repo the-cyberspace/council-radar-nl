@@ -41,7 +41,7 @@
       "kind": "flow",
       "height": 1100,
       "flow": {"domain": "raadsradar", "actions": [{"data": {"keywords": "housing, heat network, cycle path"}}]},
-      "alt": "The Raadsradar setup dialog: choose a municipality, province or water board and optional keywords"
+      "alt": "The Council Radar NL setup dialog: choose a municipality, province or water board and optional keywords"
     }
   ]
 }

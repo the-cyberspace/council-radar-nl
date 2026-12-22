@@ -1,4 +1,4 @@
-"""Coordinator for Raadsradar: one organisation per config entry."""
+"""Coordinator for Council Radar NL: one organisation per config entry."""
 
 from __future__ import annotations
 

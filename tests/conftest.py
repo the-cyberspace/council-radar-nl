@@ -1,4 +1,4 @@
-"""Fixtures for Raadsradar tests.
+"""Fixtures for Council Radar NL tests.
 
 All data is synthetic: a made-up municipality 'Voorbeeldstad', example titles
 and ids. Nothing is read from the network.

@@ -7,7 +7,7 @@ scale factor 2.
 1. Start a **throwaway** Home Assistant test instance with an empty configuration, finish onboarding in English,
    set the time zone to Europe/Amsterdam and copy `custom_components/raadsradar` into it. Never use your own Home
    Assistant: the script overwrites the dashboard `readme-shots`.
-2. Add Raadsradar for the example municipality used in `shots.json` with a few keywords.
+2. Add Council Radar NL for the example municipality used in `shots.json` with a few keywords.
 3. Run, with Playwright (Chromium) and Pillow installed:
 
    ```bash

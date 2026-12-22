@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file. The format is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- The repository is now called `council-radar-nl` and the integration shows as **Council Radar NL**. The
+  domain stays `raadsradar`, so existing entries and entity IDs do not change.
+
 ## 0.1.0 (2026-12-19)
 
 ### Added

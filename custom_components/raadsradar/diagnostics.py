@@ -1,4 +1,4 @@
-"""Diagnostics for Raadsradar. Only public data; keywords are counted, not shown."""
+"""Diagnostics for Council Radar NL. Only public data; keywords are counted, not shown."""
 
 from __future__ import annotations
 

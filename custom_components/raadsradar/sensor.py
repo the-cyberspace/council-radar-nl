@@ -87,7 +87,7 @@ def _status_attrs(
 
 @dataclass(frozen=True, kw_only=True)
 class RaadsradarSensorDescription(SensorEntityDescription):
-    """Describes a Raadsradar sensor."""
+    """Describes a Council Radar NL sensor."""
 
     value_fn: Callable[[RaadsradarData], Any]
     attrs_fn: Callable[[RaadsradarData, RaadsradarCoordinator], dict[str, Any]]

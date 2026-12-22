@@ -1,1 +1,1 @@
-"""Tests for Raadsradar."""
+"""Tests for Council Radar NL."""
