@@ -142,10 +142,12 @@ class FakeApi:
         self.total_override: int | None = 2
         self.status_fail: Exception | None = None
         self.status_calls = 0
+        self.status_source: str | None = None
 
-    async def status(self) -> dict[str, Any]:
-        """Answer the status endpoint."""
+    async def status(self, source: str | None = None) -> dict[str, Any]:
+        """Answer the status endpoint (the coordinator asks for one source)."""
         self.status_calls += 1
+        self.status_source = source
         if self.status_fail:
             raise self.status_fail
         return self.status_data

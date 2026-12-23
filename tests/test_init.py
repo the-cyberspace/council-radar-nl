@@ -169,6 +169,7 @@ async def test_agenda_cache_and_status_interval(
     await setup(hass, entry_for())
     assert api.entity.await_count == 2  # both upcoming meetings
     assert api.status_calls == 1
+    assert api.status_source == ORG  # only this body
     await _poll(hass)
     assert api.entity.await_count == 2
     assert api.status_calls == 1
