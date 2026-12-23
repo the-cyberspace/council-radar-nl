@@ -57,6 +57,20 @@ async def test_sources_status_entity(
     assert await client.entity("meeting:x:1") == {"agenda": []}
 
 
+async def test_status_one_source(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
+    """A source key is sent as ?source= so only that source comes back."""
+    aioclient_mock.get(
+        f"{BASE}/api/status?source=haarlem",
+        json={"sources": [{"sourceKey": "haarlem", "state": "ok"}]},
+    )
+    client = OpenBesluitvormingClient(async_get_clientsession(hass), "ua")
+    data = await client.status("haarlem")
+    assert data["sources"][0]["sourceKey"] == "haarlem"
+    assert str(aioclient_mock.mock_calls[-1][1]).endswith("/api/status?source=haarlem")
+
+
 async def test_errors(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
     """Errors carry the API code; wrong shapes and bad JSON fail."""
     aioclient_mock.get(

@@ -239,14 +239,14 @@ class RaadsradarCoordinator(DataUpdateCoordinator[RaadsradarData]):
         self._details = keep
 
     async def _refresh_status(self) -> None:
-        """Read the import status of this source (large answer, so rarely)."""
+        """Read the import status of this source only (small answer)."""
         now = dt_util.utcnow()
         if self._status_at and now - self._status_at < timedelta(
             hours=STATUS_INTERVAL_HOURS
         ):
             return
         try:
-            data = await self.client.status()
+            data = await self.client.status(self.organization)
         except ApiError as err:
             _LOGGER.debug("Status not read: %s", err)
             return

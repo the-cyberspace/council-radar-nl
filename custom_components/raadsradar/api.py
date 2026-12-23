@@ -119,9 +119,13 @@ class OpenBesluitvormingClient:
             raise ApiError("unexpected entity answer")
         return data
 
-    async def status(self) -> dict[str, Any]:
-        """Return the import status of all sources (large answer)."""
-        data = await self._get("/api/status")
+    async def status(self, source: str | None = None) -> dict[str, Any]:
+        """Return the import status of one source, or of all sources (large).
+
+        With a source key the API answers with only that source (about 1 kB
+        instead of several hundred kB).
+        """
+        data = await self._get("/api/status", {"source": source} if source else None)
         if not isinstance(data, dict):
             raise ApiError("unexpected status answer")
         return data
