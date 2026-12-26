@@ -100,6 +100,31 @@ automation:
             url: "{{ trigger.to_state.attributes.url }}"
 ```
 
+### Example: ask Assist
+
+An automation with a sentence trigger lets you ask Assist when the council meets next and whether your keywords came
+up. It only reads the sensors above.
+
+```yaml
+automation:
+  - alias: "Assist: council agenda"
+    triggers:
+      - trigger: conversation
+        command:
+          - "what is on the council agenda"
+          - "when does the council meet [again]"
+    actions:
+      - set_conversation_response: >
+          {% set next = states('sensor.gemeente_voorbeeldstad_next_meeting') | as_datetime(none) %}
+          {% set hits = states('sensor.gemeente_voorbeeldstad_keyword_matches') | int(0) %}
+          {% if next is none %}I don't know when the council meets next.
+          {% else %}The next meeting is {{ state_attr('sensor.gemeente_voorbeeldstad_next_meeting', 'title') }}
+          on {{ as_local(next).strftime('%A %-d %B at %H:%M') }}.{% endif %}
+          {% if hits > 0 %}Your keywords came up {{ hits }} times, for example in
+          {{ (state_attr('sensor.gemeente_voorbeeldstad_keyword_matches', 'latest') | first).title }}.
+          {% else %}Your keywords did not come up.{% endif %}
+```
+
 ## Setup
 
 Pick the municipality, province or water board from the list and, optionally, enter keywords. Later, under

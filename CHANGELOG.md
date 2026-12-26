@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+### Added
+
+- README: example of asking Assist when the council meets next and whether your keywords came up.
+
 ### Changed
 
 - The repository is now called `council-radar-nl` and the integration shows as **Council Radar NL**. The
