@@ -140,7 +140,8 @@ Pick the municipality, province or water board from the list and, optionally, en
 ## How the data is updated
 
 Every update runs one search for meetings, one for documents and one per keyword; the details of the next meetings
-are read once and refreshed every six updates. The import status of the body is read every 12 hours. With the
+are read once and refreshed every six updates. The import status of the body is read every 12 hours. When the search for one keyword fails (the API can refuse a
+busy phrase search on its own), that keyword keeps its last matches and the rest updates as usual. With the
 default settings and three keywords that is about five requests an hour, far below the API's limit of 60 requests per
 minute. A 429 answer is respected (`Retry-After`). The first update after setting up is a silent baseline: only new
 items after that fire events.
@@ -215,7 +216,7 @@ python3.14 -m venv .venv && .venv/bin/pip install -r requirements_test.txt
 ```
 
 The tests use a made-up municipality (no network). CI runs hassfest, the Marketplace validation action
-(`hacs/action`, once the repository is public), ruff, mypy `--strict` and pytest (coverage at least 95 %).
+(`hacs/action`), ruff, mypy `--strict` and pytest (coverage at least 95 %).
 
 ## Support this project
 

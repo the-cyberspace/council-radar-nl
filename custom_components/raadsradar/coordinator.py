@@ -109,6 +109,10 @@ class RaadsradarCoordinator(DataUpdateCoordinator[RaadsradarData]):
         self._status: dict[str, Any] | None = None
         self._status_at: datetime | None = None
         self.last_error: str | None = None
+        # Last good answer per keyword, and the keywords that have none yet.
+        self._keyword_cache: dict[str, list[Document]] = {}
+        self._keywords_unread: set[str] = set()
+        self.keyword_errors = 0
 
     async def _load_state(self) -> dict[str, Any]:
         if self._state is None:
@@ -127,7 +131,9 @@ class RaadsradarCoordinator(DataUpdateCoordinator[RaadsradarData]):
         try:
             meetings = await self._meetings(today)
             documents, documents_total = await self._documents(today)
-            per_keyword = {kw: await self._keyword(kw, today) for kw in self.keywords}
+            per_keyword = {
+                kw: await self._keyword_or_last(kw, today) for kw in self.keywords
+            }
         except ApiError as err:
             self.last_error = f"{err.code or ''} {err}".strip()
             raise UpdateFailed(f"OpenBesluitvorming: {err}") from err
@@ -193,6 +199,25 @@ class RaadsradarCoordinator(DataUpdateCoordinator[RaadsradarData]):
         return docs, total if isinstance(total, int) and total >= len(docs) else len(
             docs
         )
+
+    async def _keyword_or_last(self, keyword: str, today: Any) -> list[Document]:
+        """Search one keyword; when that search fails, keep its last answer.
+
+        A phrase search can be refused on its own (503 ``search_busy`` or 504
+        ``search_timeout``) while the rest of the API works, so one keyword
+        must not make every entity unavailable.
+        """
+        try:
+            docs = await self._keyword(keyword, today)
+        except ApiError as err:
+            self.keyword_errors += 1
+            _LOGGER.debug("Keyword search failed, last answer kept: %s", err)
+            if keyword not in self._keyword_cache:
+                self._keywords_unread.add(keyword)
+            return list(self._keyword_cache.get(keyword, []))
+        self._keyword_cache[keyword] = docs
+        self._keywords_unread.discard(keyword)
+        return docs
 
     async def _keyword(self, keyword: str, today: Any) -> list[Document]:
         data = await self.client.search(
@@ -325,6 +350,13 @@ class RaadsradarCoordinator(DataUpdateCoordinator[RaadsradarData]):
             [d.entity_id for docs in per_keyword.values() for d in docs],
         )
         state["meetings"] = merge(state["meetings"], [m.entity_id for m in meetings])
-        state["keywords"] = list(self.keywords)
+        # A keyword that has never been read stays 'new', so it still starts
+        # quietly once its search works.
+        known = {k.lower() for k in state["keywords"]}
+        state["keywords"] = [
+            k
+            for k in self.keywords
+            if k not in self._keywords_unread or k.lower() in known
+        ]
         state["baseline"] = True
         await self.store.async_save(state)

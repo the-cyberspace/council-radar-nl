@@ -24,6 +24,7 @@ async def async_get_config_entry_diagnostics(
         "requests": coordinator.client.requests,
         "rate_limit": asdict(coordinator.client.rate),
         "last_error": coordinator.last_error,
+        "keyword_search_errors": coordinator.keyword_errors,
         "poll": data.poll,
         "meetings": len(data.meetings),
         "documents": len(data.documents),

@@ -2,6 +2,8 @@
 
 Documented at https://openbesluitvorming.nl/docs/api: no key, read-only,
 60 units per minute per client. A 429 carries Retry-After; it is respected.
+A 503 with Retry-After (``search_busy``: all slots for phrase searches are
+taken) is retried once in the same way.
 """
 
 from __future__ import annotations
@@ -68,12 +70,17 @@ class OpenBesluitvormingClient:
                     url, params=params, headers=self._headers, timeout=TIMEOUT
                 ) as resp:
                     self._read_rate(resp.headers)
-                    if resp.status == 429 and attempt == 0:
-                        wait = _int(resp.headers.get("Retry-After")) or 5
-                        if wait > MAX_RETRY_AFTER:
+                    retry_after = _int(resp.headers.get("Retry-After"))
+                    if attempt == 0 and (
+                        resp.status == 429
+                        or (resp.status == 503 and retry_after is not None)
+                    ):
+                        wait = retry_after or 5
+                        if wait <= MAX_RETRY_AFTER:
+                            await asyncio.sleep(wait)
+                            continue
+                        if resp.status == 429:
                             raise RateLimitedError("rate limited", "rate_limited")
-                        await asyncio.sleep(wait)
-                        continue
                     try:
                         data = await resp.json(content_type=None)
                     except (aiohttp.ContentTypeError, ValueError) as err:

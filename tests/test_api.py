@@ -129,3 +129,45 @@ async def test_rate_limit_retry(
     )
     with pytest.raises(RateLimitedError):
         await client.search(query="b")
+
+
+async def test_search_busy_retry(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
+    """A 503 with Retry-After (search_busy) is retried once; without it, it fails."""
+    aioclient_mock.get(
+        f"{BASE}/api/search",
+        status=503,
+        json={"code": "search_busy"},
+        headers={"Retry-After": "2"},
+    )
+    client = OpenBesluitvormingClient(async_get_clientsession(hass), "ua")
+    with (
+        patch("custom_components.raadsradar.api.asyncio.sleep") as sleep,
+        pytest.raises(ApiError) as err,
+    ):
+        await client.search(query='"a b"')
+    sleep.assert_awaited_once_with(2)
+    assert client.requests == 2
+    assert err.value.code == "search_busy"
+    assert not isinstance(err.value, RateLimitedError)
+
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(
+        f"{BASE}/api/search",
+        status=503,
+        json={"code": "search_busy"},
+        headers={"Retry-After": "300"},
+    )
+    with pytest.raises(ApiError) as err:
+        await client.search(query='"c d"')
+    assert err.value.code == "search_busy"
+
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(f"{BASE}/api/search", status=503, json={"code": "x"})
+    with (
+        patch("custom_components.raadsradar.api.asyncio.sleep") as sleep,
+        pytest.raises(ApiError),
+    ):
+        await client.search(query="e")
+    sleep.assert_not_awaited()

@@ -162,6 +162,41 @@ async def test_failures(hass: HomeAssistant, api: FakeApi) -> None:
     assert entry.runtime_data.last_error == "search_failed down"
 
 
+async def test_failing_keyword_keeps_last_answer(
+    hass: HomeAssistant, api: FakeApi
+) -> None:
+    """One refused phrase search keeps its last matches; entities stay available."""
+    entry = entry_for()
+    await setup(hass, entry)
+    assert hass.states.get(MATCH).state == "2"
+
+    api.keyword_fail['"sociale huurwoningen"'] = ApiError("busy", "search_busy")
+    await _poll(hass)
+    assert hass.states.get(MATCH).state == "2"
+    assert hass.states.get(NEXT).state != "unavailable"
+    assert entry.runtime_data.keyword_errors == 1
+    diag = await async_get_config_entry_diagnostics(hass, entry)
+    assert diag["keyword_search_errors"] == 1
+
+
+async def test_unread_keyword_stays_quiet(hass: HomeAssistant, api: FakeApi) -> None:
+    """A keyword that never answered starts quietly once its search works."""
+    api.keyword_fail["zonnepark"] = ApiError("timeout", "search_timeout")
+    entry = entry_for()
+    await setup(hass, entry)
+    assert hass.states.get(MATCH).state == "1"
+    fired = hass.states.get(EVENT).state
+
+    api.keyword_fail.clear()
+    await _poll(hass)
+    assert hass.states.get(MATCH).state == "2"
+    assert hass.states.get(EVENT).state == fired  # old matches do not fire
+
+    api.keyword_hits["zonnepark"].append(document(30, -1, "Nieuw besluit"))
+    await _poll(hass)
+    assert hass.states.get(EVENT).attributes["event_type"] == "keyword_match"
+
+
 async def test_agenda_cache_and_status_interval(
     hass: HomeAssistant, api: FakeApi
 ) -> None:

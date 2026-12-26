@@ -139,6 +139,7 @@ class FakeApi:
         )
         self.entity = AsyncMock(side_effect=lambda _id: self.detail)
         self.fail: Exception | None = None
+        self.keyword_fail: dict[str, Exception] = {}
         self.total_override: int | None = 2
         self.status_fail: Exception | None = None
         self.status_calls = 0
@@ -162,6 +163,8 @@ class FakeApi:
         elif params.get("entityType") == "Document":
             results = self.documents
         elif "query" in params:
+            if params["query"] in self.keyword_fail:
+                raise self.keyword_fail[params["query"]]
             results = self.keyword_hits.get(params["query"], [])
         else:
             results = self.meetings[:1]
