@@ -1,6 +1,7 @@
 {
   "domain": "raadsradar",
   "name": "Council Radar NL",
+  "categories": ["local_services", "news_social_media"],
   "codeowners": ["@the-cyberspace"],
   "config_flow": true,
   "dependencies": [],
@@ -9,5 +10,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/the-cyberspace/council-radar-nl/issues",
   "requirements": [],
-  "version": "0.2.0"
+  "version": "0.2.1"
 }
