@@ -5,7 +5,7 @@
   <img src="custom_components/raadsradar/brand/icon.png" alt="Council Radar NL icon: a town hall with a notification dot" width="96">
 </picture>
 
-[![Marketplace: custom repository](https://img.shields.io/badge/Marketplace-custom%20repository-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=council-radar-nl&category=integration)
+[![Marketplace: available](https://img.shields.io/badge/Marketplace-available-41BDF5)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=council-radar-nl&category=integration)
 [![Latest release](https://img.shields.io/github/v/release/the-cyberspace/council-radar-nl?label=release)](https://github.com/the-cyberspace/council-radar-nl/releases/latest)
 [![Minimum Home Assistant version (from hacs.json)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fthe-cyberspace%2Fcouncil-radar-nl%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5%20&color=41BDF5&logo=homeassistant&logoColor=white)](https://github.com/the-cyberspace/council-radar-nl/blob/main/hacs.json)
 [![Validate workflow status](https://img.shields.io/github/actions/workflow/status/the-cyberspace/council-radar-nl/validate.yml?branch=main&label=validate)](https://github.com/the-cyberspace/council-radar-nl/actions/workflows/validate.yml)
@@ -48,10 +48,13 @@ any public body.
 
 ## Installation
 
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=the-cyberspace&repository=council-radar-nl&category=integration)
+[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=raadsradar)
+
 ### Home Assistant Marketplace
 
-1. Open **Settings → Marketplace**, choose **⋮ → Custom repositories** and add
-   `https://github.com/the-cyberspace/council-radar-nl` as an *Integration*.
+1. Open **Settings → Marketplace**, search for **Council Radar NL** and open it. The first time you open the
+   Marketplace, it asks you to confirm that you understand the risks of community content.
 2. Install **Council Radar NL** and restart Home Assistant.
 3. Add it: **Settings → Devices & services → Add integration → Council Radar NL**.
 
